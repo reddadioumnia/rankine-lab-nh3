@@ -1,0 +1,163 @@
+{
+  "version": "8.6.6.0",
+  "property_package": "Peng-Robinson (PR)",
+  "streams": {
+    "1": {
+      "T_C": 19.999990532997003,
+      "P_bar_abs": 8.546165932500001,
+      "m_kg_s": 1.0,
+      "h_kJ_kg": -41.3525132239212,
+      "s_kJ_kgK": -1.14483455194625,
+      "x_vapeur_molaire": 1.0,
+      "NH3_z_molaire": 1.0,
+      "rho_kg_m3": 6.47675950919815
+    },
+    "2": {
+      "T_C": 9.99995976128605,
+      "P_bar_abs": 6.1314493275,
+      "m_kg_s": 1.0,
+      "h_kJ_kg": -73.5625392499072,
+      "s_kJ_kgK": -1.10691261238128,
+      "x_vapeur_molaire": 0.984684339633074,
+      "NH3_z_molaire": 1.0,
+      "rho_kg_m3": 4.79537391900569
+    },
+    "3": {
+      "T_C": 9.99995976128605,
+      "P_bar_abs": 6.1314493275,
+      "m_kg_s": 1.0,
+      "h_kJ_kg": -1317.39531987327,
+      "s_kJ_kgK": -5.50014165185572,
+      "x_vapeur_molaire": 0.0,
+      "NH3_z_molaire": 1.0,
+      "rho_kg_m3": 623.04629331144
+    },
+    "4": {
+      "T_C": 10.076991999740017,
+      "P_bar_abs": 8.546165932500001,
+      "m_kg_s": 1.0,
+      "h_kJ_kg": -1316.87856499091,
+      "s_kJ_kgK": -5.49983888452618,
+      "x_vapeur_molaire": 0.0,
+      "NH3_z_molaire": 1.0,
+      "rho_kg_m3": 623.055839550253
+    },
+    "1A": {
+      "T_C": 19.999990532997003,
+      "P_bar_abs": 8.546165932500001,
+      "m_kg_s": 1.0,
+      "h_kJ_kg": -41.3525132239212,
+      "s_kJ_kgK": -1.14483455194625,
+      "x_vapeur_molaire": 1.0,
+      "NH3_z_molaire": 1.0,
+      "rho_kg_m3": 6.47675950919815
+    },
+    "DEPTH WATER IN": {
+      "T_C": 5.0,
+      "P_bar_abs": 1.01325,
+      "m_kg_s": 35.3563789201158,
+      "h_kJ_kg": -1916.9834837034,
+      "s_kJ_kgK": -5.47913221226689,
+      "x_vapeur_molaire": 0.172357353540116,
+      "NH3_z_molaire": 0.5,
+      "rho_kg_m3": 4.47957743838743
+    },
+    "SURFACE WATER IN": {
+      "T_C": 25.0,
+      "P_bar_abs": 1.01325,
+      "m_kg_s": 180.7714591,
+      "h_kJ_kg": -2537.0420874745,
+      "s_kJ_kgK": -6.83398650975986,
+      "x_vapeur_molaire": 0.0,
+      "NH3_z_molaire": 0.0,
+      "rho_kg_m3": 996.326713667744
+    },
+    "DEPTH WATER OUT": {
+      "T_C": 7.043282042771011,
+      "P_bar_abs": 1.01325,
+      "m_kg_s": 35.3563789201158,
+      "h_kJ_kg": -1881.80431135678,
+      "s_kJ_kgK": -5.35297779785568,
+      "x_vapeur_molaire": 0.190049562703055,
+      "NH3_z_molaire": 0.5,
+      "rho_kg_m3": 4.03441285386876
+    },
+    "SURFACE WATER OUT": {
+      "T_C": 23.434163322347047,
+      "P_bar_abs": 1.01325,
+      "m_kg_s": 180.7714591,
+      "h_kJ_kg": -2544.0981014862,
+      "s_kJ_kgK": -6.85771485977001,
+      "x_vapeur_molaire": 0.0,
+      "NH3_z_molaire": 0.0,
+      "rho_kg_m3": 996.736266625833
+    }
+  },
+  "metrics": {
+    "wt_kW": 32.2100366138547,
+    "wp_kW": 0.516754882351995,
+    "net_kW": 31.6932817315027,
+    "eta_pct": 2.4847226010867387,
+    "qin_kW": 1275.52595680665,
+    "qout_kW": 1243.83278062336,
+    "hot_out_C": 23.434163322347047,
+    "cold_out_C": 7.043282042771011,
+    "min_gap_K": 2.9566777185150386,
+    "residual_kW": -0.00010554821269592729
+  },
+  "equipment": {
+    "X-1": {
+      "CalcMode": "OutletPressure",
+      "ProcessPath": "Adiabatic",
+      "AdiabaticEfficiency": "75",
+      "POut": "613144.93275",
+      "DeltaQ": "32.2100366138547",
+      "Speed": "1500"
+    },
+    "PUMP-1": {
+      "CalcMode": "OutletPressure",
+      "Eficiencia": "75",
+      "Pout": "854616.59325",
+      "DeltaQ": "0.516754882351995",
+      "NPSH": "0.0001122013316111",
+      "Head": "39.5072540024461"
+    },
+    "HX-2": {
+      "CalculationMode": "OutletVaporFraction1",
+      "OutletVaporFraction1": "1",
+      "FlowDir": "CounterCurrent",
+      "Q": "1275.52595680665",
+      "OverallCoefficient": "149972.536517936",
+      "Area": "1",
+      "MITA": "0",
+      "LMTD": "8.50506356978301",
+      "HeatLoss": "0",
+      "HotSidePressureDrop": "0",
+      "ColdSidePressureDrop": "0"
+    },
+    "HX-3": {
+      "CalculationMode": "OutletVaporFraction1",
+      "OutletVaporFraction1": "0",
+      "FlowDir": "CounterCurrent",
+      "Q": "1243.83278062336",
+      "OverallCoefficient": "319811.204458484",
+      "Area": "1",
+      "MITA": "0",
+      "LMTD": "3.8892720557726",
+      "HeatLoss": "0",
+      "HotSidePressureDrop": "0",
+      "ColdSidePressureDrop": "0"
+    },
+    "R-1": {
+      "Converged": "true",
+      "IterationsTaken": "1",
+      "MaximumIterations": "50"
+    }
+  },
+  "gaps_K": {
+    "HX-2 chaud entrée / NH₃ sortie": 5.000009467002997,
+    "HX-2 chaud sortie / NH₃ entrée": 13.35717132260703,
+    "HX-3 NH₃ entrée / froid sortie": 2.9566777185150386,
+    "HX-3 NH₃ sortie / froid entrée": 4.99995976128605
+  }
+}

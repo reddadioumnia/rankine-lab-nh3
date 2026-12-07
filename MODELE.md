@@ -1,0 +1,38 @@
+### 1 — Source et traçabilité
+
+Archive fournie : **COMPLETE_FLOWSHEET.dwxmz** (DWSIM 8.6.6.0, enregistré le 7 février 2024) et **Abstract_2.pdf**, Bellisima D. Chatumba et Emmanuel Mtatiro, Marwadi University, FOSSEE. La page [FOSSEE 1084](https://dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/1084) annonce DWSIM 8.3.5 ; le fichier fourni porte la version 8.6.6.0. Le ZIP ne contenait ni Python ni CSV : le moteur a été reconstruit, les CSV de `source/` ont été extraits du XML par `extract_reference.py`, et ne sont **pas** des données d'entrée du moteur de propriétés. Les références archivées sont uniquement utilisées pour comparaison et pour les constantes physiques explicitement indiquées ci-dessous. DWSIM n'a pas été réexécuté.
+
+Topologie confirmée par les courants du rapport et du flowsheet : 1 → X-1 → 2 → HX-3 → 3 → PUMP-1 → 4 → HX-2 → 1A → R-1 → 1. Eau de surface pure à 25 °C, 180,7714591 kg/s, 1 atm. Courant profond à 5 °C, 35,35637892 kg/s, 1 atm, 50 % molaires NH₃ et 50 % H₂O ; fraction vapeur molaire archivée 0,17236 à l'entrée et 0,19005 à la sortie. Les deux échangeurs sont à contre-courant, sans perte thermique ni chute de pression, et spécifiés par la fraction vapeur en sortie NH₃ (0 au condenseur, 1 à l'évaporateur). Turbine adiabatique à pression de sortie fixée, pompe à pression de sortie fixée, rendements 75 %. Les références complètes par courant et équipement sont dans `source/reference.json`.
+
+### 2 — Moteur thermodynamique
+
+NH₃ pur ; régime stationnaire, état 1 vapeur saturée à haute pression, état 3 liquide saturé à basse pression. Pressions absolues, débits massiques, kW = kJ/s. Les valeurs de température de saturation ne sont pas imposées : elles sont résolues par égalité des fugacités liquide et vapeur de Peng–Robinson. La racine admissible la plus petite est liquide, la plus grande vapeur ; dans la zone diphasique, h et s sont interpolées en fonction du titre massique. Les flashs P–h et P–s utilisent un solveur à encadrement (Brent). Le dôme est échantillonné entre 0,3 et 90 bar puis fermé au point critique PR ; les segments T–s entre états ne sont que des interpolations graphiques.
+
+Paramètres NH₃ lus dans le XML : Tc = 405,4 K ; Pc = 11 353 000 Pa ; ω = 0,256 ; M = 17,03052 g/mol. Équation PR : P = RT/(v−b) − a(T)/(v²+2bv−b²), a = 0,45724 R²Tc²/Pc × [1+κ(1−√(T/Tc))]², b = 0,07780 RTc/Pc, κ = 0,37464+1,54226ω−0,26992ω². Enthalpie et entropie : intégration de Cp idéal et fonctions de départ PR. Cp idéal ChemSep équation 16 : A+exp(B/T+C+DT+ET²), coefficients XML A=33239, B=−913,64, C=10,802, D=0,00021047, E=−4,1739e−8 en convention J/(kmol·K). Référence h et s du gaz idéal à 298,15 K et 1 atm ; la comparaison des valeurs absolues avec DWSIM reste indicative.
+
+- Turbine : h₂ = h₁ − ηt(h₁−h₂s), s₂s=s₁, P₂=P basse.
+- Pompe : h₄ = h₃ + ΔP/(ρref ηp), avec conversion J/kg → kJ/kg ; ρref = 623,046293 kg/m³ (densité du courant 3 DWSIM). Le calcul de travail utilise une approximation liquide incompressible, puis un flash PR P–h pour l'état 4. Cette approche hybride évite l'erreur de densité liquide PR au point de référence mais n'est pas un modèle de pompe PR isentropique entièrement cohérent. Au-delà de ±5 K autour de 10 °C à l'aspiration, la densité constante est signalée extrapolée. Si s₄ < s₃, avertissement de non-cohérence de l'approximation ; cela survient notamment pour ηp proche de 100 %. Une corrélation de densité liquide dépendant de T et P et un modèle calorique cohérent seraient requis pour généraliser.
+- Qévap = m(h₁−h₄), Qcond = m(h₂−h₃), Wt = m(h₁−h₂), Wp = m(h₄−h₃), Wnet = Wt−Wp, η = Wnet/Qévap. Résidu = Qévap−Qcond−Wnet. R-1 est fermé analytiquement : 1A = 1. Aucune itération de recyclage nécessaire.
+
+### 3 — Circuits auxiliaires et domaine de validité
+
+Les circuits auxiliaires utilisent des bilans d'énergie à capacité thermique constante : Tsurface,out = Tsurface,in − Qévap/(m×Cp) ; Tprof,out = Tprof,in + Qcond/(m×Cp). Les Cp sont en kJ/(kg·K).
+
+- Surface : Cp sécant 4,506226, obtenu à partir de Δh/ΔT des deux courants surface DWSIM (25 → 23,43416 °C). Ce n'est pas le Cp tabulé de l'eau pure ; il reproduit localement le bilan DWSIM. Domaine conseillé d'utilisation indicative : 20–30 °C pour l'entrée et la sortie, non validé expérimentalement.
+- Référence DWSIM : Cp équivalent profond 17,216993, obtenu par Δh/ΔT du mélange NH₃/H₂O (5 → 7,04328 °C). Il inclut implicitement la variation de fraction vapeur. Il ne représente pas une capacité thermique monophasique intrinsèque. Composition et pression fixées à 0,5/0,5 molaire et 1 atm. Voisinage **conseillé par choix de modélisation, non validé** : entrée 4–6 °C et sortie 6,04–8,04 °C. Au-delà, avertissement : extrapolation locale. Un vrai flash de mélange, modèle d'équilibre et coefficients binaires validés sont nécessaires pour modifier la composition, calculer les fractions vapeur ou étendre ce domaine.
+- Eau profonde pure : Cp = 4,20, approximation eau liquide entre 0 et 40 °C ; composition 100 % H₂O. On conserve le même modèle de source chaude pour isoler le changement de source froide. Aucun changement des puissances NH₃ à conditions NH₃ identiques, puisque la boucle est imposée. Les résultats peuvent être thermiquement irréalisables.
+
+Les bornes des champs sont des garde-fous numériques choisis pour l'étude, non des limites certifiées du procédé. Le calcul ne recherche pas de nouvelles pressions de fonctionnement si un échangeur est insuffisant. Les paramètres auxiliaires changent les températures de sortie et les écarts terminaux, pas la puissance de la boucle imposée. Aucun débit ou pression optimale n'est calculé.
+
+### 4 — Contrôles physiques et limites
+
+Contrôle des quatre **écarts terminaux contre-courant** : HX-2 : Tsurface,in−T1A ; Tsurface,out−T4. HX-3 : T2−Tprof,out ; T3−Tprof,in. Si l'un est ≤0 K, échangeur signalé thermiquement irréalisable, résultats théoriques conservés. Positivité = condition nécessaire seulement. Aucun pincement interne (variation de température au cours d'un changement de phase), ni profil de transfert ou pertes de charge n'est résolu. Le champ MITA=0 dans le XML DWSIM ne prouve pas un pincement physique nul : profil de chaleur désactivé. U et A DWSIM (A=1 m²) sont archivés en lecture seule ; les valeurs de U très élevées nécessitent un dimensionnement réaliste indépendant. Les puissances et les températures ne valident pas l'échangeur de 1 m².
+
+L'aspiration de la pompe est liquide saturé ; NPSH disponible archivé très faible (0,0001122 m). Cavitation non contrôlée. Aucun dimensionnement turbine/pompe ni carte de rendement, corrosion, salinité, sécurité NH₃, hydraulique des circuits auxiliaires, altitude, pertes électriques, génératrice ni consommation des pompes de prise d'eau. La puissance nette de la **boucle NH₃** n'est pas la puissance nette électrique d'une centrale OTEC. Ne pas utiliser ce modèle pour dimensionner ou exploiter une installation réelle sans validation complémentaire.
+
+### 5 — Références
+
+- Rapport et flowsheet FOSSEE, [projet 1084](https://dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/1084), licence indiquée sur la page CC BY-SA 4.0. Les sources originales sont incluses sans modification.
+- DWSIM, [Thermodynamic Properties](https://dwsim.org/help/main/53-thermodynamic-properties.html) : équations d'état et fonctions de départ.
+- [ChemSep — équations de propriétés](https://www.chemeo.com/docs/chemsep) : forme de l'équation 16 ; coefficients issus du XML DWSIM.
+- Peng, D.-Y. et Robinson, D. B. (1976), A New Two-Constant Equation of State, Industrial & Engineering Chemistry Fundamentals 15(1), 59–64, DOI 10.1021/i160057a011.
